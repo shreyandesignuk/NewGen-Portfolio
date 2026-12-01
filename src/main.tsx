@@ -115,17 +115,24 @@ function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    let ready = document.readyState === 'complete';
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>('.page img'));
+    let loadedImages = 0;
+    let active = true;
     let frame = 0;
     let exitTimer: ReturnType<typeof setTimeout> | undefined;
     const started = performance.now();
-    const markReady = () => { ready = true; };
-    window.addEventListener('load', markReady, { once: true });
+    images.forEach((image) => {
+      // decode() waits for the image to load and be ready to paint.
+      image.decode().catch(() => undefined).finally(() => {
+        if (active) loadedImages += 1;
+      });
+    });
     const tick = (now: number) => {
       const elapsed = now - started;
       const timedProgress = Math.min(elapsed / 1200, 1);
-      const complete = (ready && timedProgress === 1) || elapsed >= 5000;
-      setCount(complete ? 100 : Math.min(99, Math.floor(timedProgress * 100)));
+      const imageProgress = images.length ? loadedImages / images.length : 1;
+      const complete = imageProgress === 1 && timedProgress === 1;
+      setCount(complete ? 100 : Math.min(99, Math.floor(Math.min(timedProgress, imageProgress) * 100)));
       if (complete) {
         exitTimer = setTimeout(() => setLeaving(true), 650);
       } else {
@@ -136,7 +143,7 @@ function LoadingScreen({ onComplete }: { onComplete: () => void }) {
     return () => {
       window.cancelAnimationFrame(frame);
       clearTimeout(exitTimer);
-      window.removeEventListener('load', markReady);
+      active = false;
       document.body.style.overflow = previousOverflow;
     };
   }, []);
@@ -155,6 +162,124 @@ function LoadingScreen({ onComplete }: { onComplete: () => void }) {
       <p className="loading-introduction" aria-hidden="true">{introduction}</p>
     </div>
   );
+}
+
+const musicTracks = [
+  { id: '_65jiIp25NA', title: 'Tu Mera', artist: 'Shreyan Akash Das × 145 Society · Aanushka Kashyap', artwork: '/assets/music/tu-mera.jpg' },
+  { id: 'Nr5PV4agBpY', title: 'Hahakaar', artist: 'Shreyan Akash Das × 145 Society ft. Nitul', artwork: '/assets/music/hahakaar-square.png' },
+  { id: 'T_npqQD3aQQ', title: 'Nixaa', artist: 'Shreyan Akash Das × 145 Society', artwork: '/assets/music/nixaa.jpg' },
+];
+
+type YouTubePlayer = { playVideo: () => void; pauseVideo: () => void; loadVideoById: (id: string) => void; cueVideoById: (id: string) => void; destroy: () => void };
+type YouTubeApi = { Player: new (element: HTMLElement, options: { videoId: string; width: string; height: string; playerVars: Record<string, number>; events: { onReady: () => void; onStateChange: (event: { data: number; target: YouTubePlayer }) => void; onError: () => void } }) => YouTubePlayer };
+declare global { interface Window { YT?: YouTubeApi; onYouTubeIframeAPIReady?: () => void } }
+let youtubeApiPromise: Promise<YouTubeApi> | undefined;
+
+function loadYouTubeApi(): Promise<YouTubeApi> {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!youtubeApiPromise) youtubeApiPromise = new Promise((resolve, reject) => {
+    const previousReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previousReady?.();
+      if (window.YT?.Player) resolve(window.YT);
+      else reject(new Error('YouTube player unavailable'));
+    };
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.async = true;
+    script.onerror = () => reject(new Error('YouTube player failed to load'));
+    document.head.appendChild(script);
+  });
+  return youtubeApiPromise;
+}
+
+function MysteryBox() {
+  const [expanded, setExpanded] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [playbackError, setPlaybackError] = useState(false);
+  const playerHostRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<YouTubePlayer | null>(null);
+  const trackIndexRef = useRef(0);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const open = hovered || pinned;
+  const track = musicTracks[trackIndex];
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setExpanded(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadYouTubeApi().then((YT) => {
+      if (cancelled || !playerHostRef.current) return;
+      playerRef.current = new YT.Player(playerHostRef.current, {
+        width: '1', height: '1', videoId: musicTracks[trackIndexRef.current].id,
+        playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => { if (!cancelled) setReady(true); },
+          onStateChange: (event) => {
+            if (cancelled) return;
+            setPlaying(event.data === 1);
+            if (event.data === 0) {
+              const nextIndex = (trackIndexRef.current + 1) % musicTracks.length;
+              trackIndexRef.current = nextIndex;
+              setTrackIndex(nextIndex);
+              event.target.loadVideoById(musicTracks[nextIndex].id);
+            }
+          },
+          onError: () => { if (!cancelled) { setPlaybackError(true); setPlaying(false); } },
+        },
+      });
+    }).catch(() => { if (!cancelled) setPlaybackError(true); });
+    return () => { cancelled = true; playerRef.current?.destroy(); playerRef.current = null; };
+  }, []);
+
+  const selectTrack = (offset: number) => {
+    const nextIndex = (trackIndexRef.current + offset + musicTracks.length) % musicTracks.length;
+    trackIndexRef.current = nextIndex;
+    setTrackIndex(nextIndex);
+    setPlaybackError(false);
+    setPinned(true);
+    if (playing) playerRef.current?.loadVideoById(musicTracks[nextIndex].id);
+    else playerRef.current?.cueVideoById(musicTracks[nextIndex].id);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!boxRef.current?.contains(event.target as Node)) { setHovered(false); setPinned(false); }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setHovered(false); setPinned(false); }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => { document.removeEventListener('pointerdown', onPointerDown); document.removeEventListener('keydown', onKeyDown); };
+  }, [open]);
+
+  return <div className="mystery-widget" ref={boxRef} onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') setHovered(false); }}>
+    <div className="mystery-player-host" aria-hidden="true"><div ref={playerHostRef} /></div>
+    {open && <section className="mystery-player" id="mystery-player" aria-label="Music player">
+      <p className="mystery-player-heading">While you explore, enjoy songs I made.</p>
+      <div className="mystery-player-art"><img src={track.artwork} alt={`${track.title} artwork`} /></div>
+      <div className="mystery-player-track" aria-live="polite"><p className="mystery-player-title">{track.title}</p><p className="mystery-player-artist">{track.artist}</p></div>
+      <div className="mystery-player-controls" aria-label="Playback controls">
+        <button type="button" aria-label="Previous track" disabled={!ready} onClick={() => selectTrack(-1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7V5Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg></button>
+        <button type="button" className="mystery-player-play" aria-label={playing ? 'Pause' : 'Play'} disabled={!ready} onClick={() => { setPlaybackError(false); if (playing) playerRef.current?.pauseVideo(); else playerRef.current?.playVideo(); }}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{playing ? <path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" /> : <path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />}</svg></button>
+        <button type="button" aria-label="Next track" disabled={!ready} onClick={() => selectTrack(1)}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7V5Z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg></button>
+      </div>
+      {playbackError && <a className="mystery-player-error" href={`https://www.youtube.com/watch?v=${track.id}`} target="_blank" rel="noreferrer">Listen on YouTube</a>}
+    </section>}
+    <button type="button" className={`mystery-box${expanded ? ' mystery-box-expanded' : ''}`} aria-label="Mystery Box music player" aria-expanded={open} aria-controls={open ? 'mystery-player' : undefined} onClick={() => setPinned((value) => !value)}>
+      <span className="mystery-box-label-wrap"><span className="mystery-box-label">Mystery Box</span></span>
+      <span className="mystery-box-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V5.75L19 3.5v12.25M9 8.75l10-2.25M9 18c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2Zm10-2.25c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+    </button>
+  </div>;
 }
 
 function DetailCallout({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -1423,7 +1548,7 @@ function App() {
                   <div className="project-info"><h2>{project.title}</h2><p>{project.description}</p></div>
                 </a>
               ) : <>
-                <div className="project-image project-image-upcoming"><img src={`/assets/${project.image}`} alt="" loading={index > 1 ? 'lazy' : 'eager'} /><span className="project-upcoming-label">Case study coming soon</span></div>
+                <div className="project-image project-image-upcoming"><img src={`/assets/${project.image}`} alt="" /><span className="project-upcoming-label">Case study coming soon</span></div>
                 <div className="project-info"><h2>{project.title}</h2><p>{project.description}</p></div>
               </>}
             </article>
@@ -1438,7 +1563,7 @@ function App() {
                 <p>With a background in Communication Design and User Experience Design, I bring together research, strategy and visual craft to create experiences that work for both people and businesses. My approach is shaped by curiosity, systems thinking and a creative background in photography, cinematography and music - always looking beyond the obvious to design with purpose.</p>
               </div>
             </div>
-            <div className="about-portrait"><img src="/assets/portrait.png" alt="Shreyan smiling outdoors" loading="lazy" /></div>
+            <div className="about-portrait"><img src="/assets/portrait.png" alt="Shreyan smiling outdoors" /></div>
           </div>
           <div className="clients" role="region" aria-label="Clients" tabIndex={0}>
             <div className="client-track">
@@ -1497,6 +1622,7 @@ function App() {
           <p className="footer-copyright">© 2026 Shreyan Akash Das. All rights reserved. Designed and coded by me.</p>
         </div>
       </footer>
+      {!isCaseStudy && !loading && <MysteryBox />}
     </div>
     {loading && <LoadingScreen onComplete={finishLoading} />}
     <div className={`page-transition page-transition-${pageTransition}`} aria-hidden="true" />
