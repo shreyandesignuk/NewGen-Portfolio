@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import './styles.css';
 import seo from './seo.json';
 
@@ -1499,6 +1500,7 @@ function App() {
     </div>
     {loading && <LoadingScreen onComplete={finishLoading} />}
     <div className={`page-transition page-transition-${pageTransition}`} aria-hidden="true" />
+    <Analytics route={normalizedPath || '/'} path={normalizedPath || '/'} />
     </>
   );
 }
