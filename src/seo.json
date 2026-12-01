@@ -1,0 +1,25 @@
+{
+  "origin": "https://www.shreyanux.com",
+  "pages": {
+    "/": {
+      "title": "Shreyan® — Product Designer",
+      "description": "Shreyan is a product designer creating clear, usable digital experiences."
+    },
+    "/work/biopharma": {
+      "title": "Biopharma Case Study — Shreyan®",
+      "description": "Explore how Shreyan helped redesign Gilead’s global website with clearer navigation, information architecture and reusable design patterns."
+    },
+    "/work/fintech": {
+      "title": "Fintech Case Study — Shreyan®",
+      "description": "Explore how Shreyan redesigned financial reconciliation workflows, reports and dashboards for Ecobillz."
+    },
+    "/work/healthcare": {
+      "title": "Healthcare Case Study — Shreyan®",
+      "description": "Explore how Shreyan redesigned healthcare journeys for Vidal Health, including health card access, claims and service discovery."
+    },
+    "/work/fitness": {
+      "title": "Fitness Case Study — Shreyan®",
+      "description": "Explore how Shreyan redesigned the National Fitness Campaign app to connect outdoor fitness with workout discovery and progress tracking."
+    }
+  }
+}
