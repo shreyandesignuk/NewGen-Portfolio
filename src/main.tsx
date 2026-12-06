@@ -1296,6 +1296,12 @@ function App() {
   const [loading, setLoading] = useState(() => !isCaseStudy && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const finishLoading = useCallback(() => setLoading(false), []);
   const [darkBackground, setDarkBackground] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('portfolio-theme', theme); } catch { /* Storage can be unavailable in private browsing. */ }
+  }, [theme]);
   const [darkProjects, setDarkProjects] = useState<boolean[]>([]);
   const [navigationVisible, setNavigationVisible] = useState(true);
   const navigationInteraction = useRef({ hover: false, focus: false });
@@ -1516,7 +1522,7 @@ function App() {
 
   return (
     <>
-    <div className={`page${darkBackground ? ' page-dark' : ''}${isCaseStudy ? ' case-page' : ''}${isCaseStudy && caseHeaderDark ? ' case-header-dark' : ''}${pageTransition !== 'idle' ? ' page-route-transition' : ''}`} inert={loading || undefined}>
+    <div className={`page${theme === 'dark' ? ' theme-dark' : ''}${darkBackground ? ' page-dark' : ''}${isCaseStudy ? ' case-page' : ''}${isCaseStudy && caseHeaderDark ? ' case-header-dark' : ''}${pageTransition !== 'idle' ? ' page-route-transition' : ''}`} inert={loading || undefined}>
       <header
         className={`header-shell${navigationVisible ? '' : ' header-shell-hidden'}`}
         onMouseEnter={() => holdNavigation('hover')}
@@ -1532,6 +1538,9 @@ function App() {
         </div>}
         <nav aria-label="Main navigation" className="navigation">
           {!isCaseStudy && <a href="#about" onClick={scrollToAbout}>About me</a>}
+          <button className="theme-toggle" type="button" aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+            {theme === 'light' ? <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg> : <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>}
+          </button>
           <a className="contact" href="mailto:shreyanux@gmail.com" aria-label="Get in touch by email"><span className="contact-label">Get in touch</span><span className="contact-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span><svg className="contact-email-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.7" /><path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
         </nav>
         </div>

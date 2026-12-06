@@ -870,3 +870,28 @@ h1, .intro-measure-heading { letter-spacing: -.02em; max-width: 503px; margin: 0
   .fitness-challenge .challenge-intro > p, .fitness-challenge .challenge-issue p { font-size: clamp(16px, calc(14.25px + .11vw), 18px); }
   .mystery-widget { right: max(24px, calc((100vw - var(--wide-content)) / 2 - 72px)); }
 }
+
+/* The original light theme retains its dark editorial sections. */
+.theme-toggle { display: grid; flex: none; width: 44px; height: 44px; padding: 12px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle:hover { background: rgba(128, 128, 128, .14); }
+.theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-dark { --color-text-primary: #f7f7f7; --color-text-secondary: #b8b8b8; --color-border-light: #555; background: #101010; color: #f7f7f7; color-scheme: dark; }
+.theme-dark::before { display: none; }
+.theme-dark .header-shell { background-color: rgba(16, 16, 16, .82); color: #f7f7f7; }
+.theme-dark .navigation .contact { background: #f7f7f7; color: #101010; }
+.theme-dark .contact-arrow { background: #101010; color: #fff; }
+.theme-dark .case-view-switch { border-color: #777; }
+.theme-dark .case-view-switch button.case-view-current { background: #f7f7f7; color: #101010; }
+.theme-dark .navigation a:focus-visible { outline-color: #fff; }
+.theme-dark .project h2, .theme-dark .about-copy h2 { color: #f7f7f7; }
+.theme-dark .project p, .theme-dark .about-description { color: #b8b8b8; }
+.theme-dark .experience-divider { border-color: #555; }
+.theme-dark .impact-card, .theme-dark .healthcare-impact-cards article, .theme-dark .fitness-impact-cards article,
+.theme-dark .detail-audit-cards article, .theme-dark .detail-strategy-cards article, .theme-dark .detail-ia-cards article,
+.theme-dark .fintech-process-card, .theme-dark .fintech-intervention, .theme-dark .intervention-card { background: #202020; }
+.theme-dark :is(.fintech-intervention-problem, .fintech-intervention-solution, .fintech-intervention-result, .intervention-summary-problem, .intervention-summary-solution, .intervention-summary-result) { --color-text-primary: #101010; --color-text-secondary: #696969; }
+.theme-dark .next-project-action, .theme-dark .case-process button { background: #f7f7f7; color: #101010; }
+.theme-dark .next-project-link:hover .next-project-action { background: #ddd; }
+@media (max-width: 600px) { .navigation { gap: 4px; } }
+@media (max-width: 380px) { .case-page .header { width: calc(100% - 24px); gap: 4px; } .case-page .theme-toggle { width: 40px; padding: 10px; } .case-view-switch { font-size: 11px; } .case-view-switch .case-view-current, .case-view-switch button { padding-inline: 6px; } }
