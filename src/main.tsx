@@ -5,13 +5,20 @@ import './styles.css';
 import seo from './seo.json';
 
 const projects = [
-  { image: 'gilead.png', title: 'Making complex science accessible and trustworthy', description: 'Transforming a biopharma platform into a unified and accessible experience.' },
-  { image: 'ecobillz.png', title: 'Making complex financial reconciliation effortless.', description: 'Simplifying an AI-powered fintech platform processing 2.5M documents daily.' },
-  { image: 'healthcare.png', title: 'Making healthcare simpler when it matters most', description: 'Reimagining healthcare access, claims and wellness for 100M+ lives.' },
-  { image: 'fitness.png', title: 'Turning outdoor fitness into an everyday habit', description: 'Connecting physical fitness spaces with personalised workout experiences.' },
-  { image: 'adobe.png', title: 'Making digital learning easier to discover and engage', description: 'Reimagining enterprise learning through intuitive navigation and discovery.' },
-  { image: 'isic.png', title: 'Connecting patients with the care they need', description: 'Simplifying doctor discovery, healthcare navigation and appointment booking.' },
+  { image: 'gilead.webp', title: 'Making complex science accessible and trustworthy', description: 'Transforming a biopharma platform into a unified and accessible experience.' },
+  { image: 'ecobillz.webp', title: 'Making complex financial reconciliation effortless.', description: 'Simplifying an AI-powered fintech platform processing 2.5M documents daily.' },
+  { image: 'healthcare.webp', title: 'Making healthcare simpler when it matters most', description: 'Reimagining healthcare access, claims and wellness for 100M+ lives.' },
+  { image: 'fitness.webp', title: 'Turning outdoor fitness into an everyday habit', description: 'Connecting physical fitness spaces with personalised workout experiences.' },
+  { image: 'adobe.webp', title: 'Making digital learning easier to discover and engage', description: 'Reimagining enterprise learning through intuitive navigation and discovery.' },
+  { image: 'isic.webp', title: 'Connecting patients with the care they need', description: 'Simplifying doctor discovery, healthcare navigation and appointment booking.' },
 ];
+
+const projectImageWidths: Record<string, number> = { 'gilead.webp': 1531, 'ecobillz.webp': 1523, 'healthcare.webp': 1480, 'fitness.webp': 1492, 'adobe.webp': 1306, 'isic.webp': 1508 };
+function projectImageSrcSet(file: string) {
+  const name = file.replace(/\.webp$/, '');
+  return `/assets/${name}-640.webp 640w, /assets/${name}-960.webp 960w, /assets/${file} ${projectImageWidths[file]}w`;
+}
+const projectImageSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 900px) calc((100vw - 88px) / 2), (max-width: 1600px) 628px, 1000px';
 
 const experience = [
   { company: 'NxtSol Energy & Infra', role: 'Senior Product Designer', dates: 'Sep’25 - Present' },
@@ -166,8 +173,8 @@ function LoadingScreen({ onComplete }: { onComplete: () => void }) {
 
 const musicTracks = [
   { id: '_65jiIp25NA', title: 'Tu Mera', artist: 'Shreyan Akash Das × 145 Society · Aanushka Kashyap', artwork: '/assets/music/tu-mera.jpg' },
-  { id: 'Nr5PV4agBpY', title: 'Hahakaar', artist: 'Shreyan Akash Das × 145 Society ft. Nitul', artwork: '/assets/music/hahakaar-square.png' },
-  { id: 'T_npqQD3aQQ', title: 'Nixaa', artist: 'Shreyan Akash Das × 145 Society', artwork: '/assets/music/nixaa.jpg' },
+  { id: 'Nr5PV4agBpY', title: 'Hahakaar', artist: 'Shreyan Akash Das × 145 Society ft. Nitul', artwork: '/assets/music/hahakaar-square.webp' },
+  { id: 'T_npqQD3aQQ', title: 'Nixaa', artist: 'Shreyan Akash Das × 145 Society', artwork: '/assets/music/nixaa.webp' },
 ];
 
 type YouTubePlayer = { playVideo: () => void; pauseVideo: () => void; loadVideoById: (id: string) => void; cueVideoById: (id: string) => void; destroy: () => void };
@@ -290,18 +297,18 @@ function DetailCallout({ id, title, children }: { id: string; title: string; chi
 
 
 const stakeholderImages = [
-  { src: '/assets/stakeholder-golden-circle-hi.png', title: 'Golden Circle Workshop' },
-  { src: '/assets/stakeholder-human-connect-hi.png', title: 'Amplifying Human Connect' },
-  { src: '/assets/stakeholder-industry-differentiators-hi.png', title: 'Industry differentiators' },
+  { src: '/assets/stakeholder-golden-circle-hi.webp', title: 'Golden Circle Workshop' },
+  { src: '/assets/stakeholder-human-connect-hi.webp', title: 'Amplifying Human Connect' },
+  { src: '/assets/stakeholder-industry-differentiators-hi.webp', title: 'Industry differentiators' },
 ];
 
 type Intervention = { title: string; problem: string; solution: string; result: string; before: string; after: string };
 const interventions: Intervention[] = [
   { title: 'Homepage', problem: 'Fragmented layout and weak hierarchy made the homepage harder to scan and understand quickly.', solution: 'Redesigned the homepage with a cleaner structure, clearer hierarchy, and unified content blocks.', result: 'Faster orientation and improved scannability for first-time visitors.', before: 'home-before.mp4', after: 'home-after.mp4' },
-  { title: 'Header Navigation', problem: 'Important destinations buried within multi-level menus with weak visual hierarchy.', solution: 'Structured mega menu with featured pathways, column-based grouping, and jargon-free labeling.', result: 'Faster path selection, reduced cognitive load, better visibility of high-value sections.', before: 'intervention-header-before.png', after: 'header-nav-after.mp4' },
-  { title: 'Search Redesign', problem: 'Low relevance in results, no meaningful filtering, high effort to locate specific content.', solution: 'Predictive search, faceted filters, clearer metadata hierarchy, taxonomy aligned with revised IA.', result: 'Faster time-to-content, reduced search abandonment, higher confidence in discoverability.', before: 'intervention-search-before.png', after: 'search-after.mp4' },
+  { title: 'Header Navigation', problem: 'Important destinations buried within multi-level menus with weak visual hierarchy.', solution: 'Structured mega menu with featured pathways, column-based grouping, and jargon-free labeling.', result: 'Faster path selection, reduced cognitive load, better visibility of high-value sections.', before: 'intervention-header-before.webp', after: 'header-nav-after.mp4' },
+  { title: 'Search Redesign', problem: 'Low relevance in results, no meaningful filtering, high effort to locate specific content.', solution: 'Predictive search, faceted filters, clearer metadata hierarchy, taxonomy aligned with revised IA.', result: 'Faster time-to-content, reduced search abandonment, higher confidence in discoverability.', before: 'intervention-search-before.webp', after: 'search-after.mp4' },
   { title: 'Pipeline Experience', problem: 'Dense scientific information without clear entry points, high cognitive load for non-experts.', solution: '“Pipeline at a Glance” for rapid orientation, structured data tables, contextual phase explanations.', result: 'Faster understanding of pipeline status, improved credibility, better mixed-expertise support.', before: 'pipeline-before.mp4', after: 'pipeline-after.mp4' },
-  { title: 'Medicines Pages', problem: 'Content-heavy layouts with limited hierarchy, important details buried in long text blocks.', solution: 'Modular, scannable content framework with clear section hierarchy and responsive optimizations.', result: 'Improved scanability for HCPs and patients, reduced time to key information.', before: 'intervention-medicines-before.png', after: 'medicines-after.mp4' },
+  { title: 'Medicines Pages', problem: 'Content-heavy layouts with limited hierarchy, important details buried in long text blocks.', solution: 'Modular, scannable content framework with clear section hierarchy and responsive optimizations.', result: 'Improved scanability for HCPs and patients, reduced time to key information.', before: 'intervention-medicines-before.webp', after: 'medicines-after.mp4' },
   { title: 'Inclusion & Diversity', problem: 'Strong brand storytelling but lacked data anchoring and visual structure.', solution: 'Prominent quantitative highlights, structured storytelling blocks, improved section pacing.', result: 'Stronger trust through proof-backed storytelling, better balance between emotion and credibility.', before: 'inclusion-diversity-before.mp4', after: 'inclusion-diversity-after.mp4' },
   { title: 'Stories', problem: 'Content available but not easily explorable. Weak categorization and scanning patterns.', solution: 'Improved card hierarchy, stronger tagging structure, enhanced visual scanning, better content density.', result: 'Faster story discovery, improved media usability, better support for repeat visitors.', before: 'stories-before.mp4', after: 'stories-after.mp4' },
 ];
@@ -338,11 +345,11 @@ function ArchitectureImagePreview() {
 
   return <>
     <button type="button" ref={openerRef} className="detail-ia-solution-image" aria-label="Open information architecture sitemap preview" onClick={() => dialogRef.current?.showModal()}>
-      <img src="/assets/ia-solution.png" alt="Gilead website information architecture sitemap" loading="lazy" />
+      <img src="/assets/ia-solution.webp" alt="Gilead website information architecture sitemap" loading="lazy" />
     </button>
     <dialog ref={dialogRef} className="stakeholder-dialog architecture-dialog" aria-label="Information architecture sitemap preview" onClose={() => openerRef.current?.focus()}>
       <button className="stakeholder-dialog-close" type="button" aria-label="Close image preview" onClick={() => dialogRef.current?.close()}><span aria-hidden="true">×</span></button>
-      <img src="/assets/ia-solution.png" alt="Gilead website information architecture sitemap" />
+      <img src="/assets/ia-solution.webp" alt="Gilead website information architecture sitemap" />
     </dialog>
   </>;
 }
@@ -432,7 +439,7 @@ function FintechInterventions() {
           <div className="fintech-intervention-result"><h4>Result</h4><p>{item.result}</p></div>
         </div>
         <div className="fintech-intervention-images">
-          {item.images.map(image => <img key={image.file} src={`/assets/fintech-intervention-${image.file}.png`} alt={image.alt} loading="lazy" />)}
+          {item.images.map(image => <img key={image.file} src={`/assets/fintech-intervention-${image.file}.webp`} alt={image.alt} loading="lazy" />)}
         </div>
       </article>)}
     </div>
@@ -502,7 +509,7 @@ function HealthcareInterventions() {
           <div className="fintech-intervention-solution"><h4>Solution</h4><p>{item.solution}</p></div>
           <div className="fintech-intervention-result"><h4>Result</h4><p>{item.result}</p></div>
         </div>
-        <div className="fintech-intervention-images"><img src={`/assets/healthcare-intervention-${item.image}-2x.png`} alt={item.alt} loading="lazy" /></div>
+        <div className="fintech-intervention-images"><img src={`/assets/healthcare-intervention-${item.image}-2x.webp`} alt={item.alt} loading="lazy" /></div>
       </article>)}
     </div>
   </section>;
@@ -530,7 +537,7 @@ function FitnessInterventions() {
           <div className="fintech-intervention-solution"><h4>Solution</h4><p>{item.solution}</p></div>
           <div className="fintech-intervention-result"><h4>Result</h4><p>{item.result}</p></div>
         </div>
-        <div className="fintech-intervention-images"><img src={`/assets/fitness-intervention-${item.image}-2x.png`} alt={item.alt} loading="lazy" /></div>
+        <div className="fintech-intervention-images"><img src={`/assets/fitness-intervention-${item.image}-2x.webp`} alt={item.alt} loading="lazy" /></div>
       </article>)}
     </div>
   </section>;
@@ -590,7 +597,7 @@ function FitnessCaseStudy({ detailed, onChangeView }: { detailed: boolean; onCha
     <div id="case-study-panel" role="tabpanel" aria-labelledby={detailed ? 'case-tab-detail' : 'case-tab-overview'}>
       <section aria-labelledby="case-title">
         <div className="case-heading"><div className="wrap"><h1 id="case-title">Redesigning a fitness app for outdoor workout engagement</h1></div></div>
-        <div className="fitness-visual"><img src="/assets/fitness-hero-2x.png" alt="Outdoor fitness app displayed on a phone beside an athlete" /></div>
+        <div className="fitness-visual"><img src="/assets/fitness-hero-2x.webp" alt="Outdoor fitness app displayed on a phone beside an athlete" /></div>
         <div className="case-summary wrap"><h2>Project description</h2><p>The Fitness Court app needed to connect a strong outdoor fitness experience with useful digital guidance. I redesigned key journeys to help users find courts, start workouts and follow their progress.</p></div>
         {detailed ? <dl className="case-details case-details-expanded fitness-details fitness-details-expanded wrap">
           <div><dt>Role</dt><dd><strong>Experience Designer</strong><p>Worked across product strategy, user pain-point analysis, onboarding structure, workout journey redesign, gamification direction, and high-fidelity mobile app screens.</p></dd></div>
@@ -713,15 +720,15 @@ function FitnessCaseStudy({ detailed, onChangeView }: { detailed: boolean; onCha
         </div>
         <div className="healthcare-solution-examples">
           <figure className="healthcare-solution-example">
-            <img src="/assets/fitness-solution-courts-2x.png" alt="Fitness Court home screen showing a nearby court and check-in" loading="lazy" />
+            <img src="/assets/fitness-solution-courts-2x.webp" alt="Fitness Court home screen showing a nearby court and check-in" loading="lazy" />
             <figcaption><h3>Find and check in at nearby courts</h3><p>A location-aware experience to easily discover nearby Fitness Courts and check in with one tap</p></figcaption>
           </figure>
           <figure className="healthcare-solution-example">
-            <img src="/assets/fitness-solution-workouts-2x.png" alt="Fitness Court screen showing trainer-led workouts" loading="lazy" />
+            <img src="/assets/fitness-solution-workouts-2x.webp" alt="Fitness Court screen showing trainer-led workouts" loading="lazy" />
             <figcaption><h3>Guided, trainer-led workouts</h3><p>Easy access to guided workouts based on the 7 Fitness Court zones, with trainer videos and fitness level options</p></figcaption>
           </figure>
           <figure className="healthcare-solution-example">
-            <img src="/assets/fitness-solution-progress-2x.png" alt="Fitness Court health stats showing check-ins and activity" loading="lazy" />
+            <img src="/assets/fitness-solution-progress-2x.webp" alt="Fitness Court health stats showing check-ins and activity" loading="lazy" />
             <figcaption><h3>Track progress and stay motivated</h3><p>A cleaner way to monitor progress with stats, achievements, and Apple Health integration</p></figcaption>
           </figure>
         </div>
@@ -740,7 +747,7 @@ function HealthcareCaseStudy({ detailed, onChangeView }: { detailed: boolean; on
     <div id="case-study-panel" role="tabpanel" aria-labelledby={detailed ? 'case-tab-detail' : 'case-tab-overview'}>
       <section aria-labelledby="case-title">
         <div className="case-heading"><div className="wrap"><h1 id="case-title">Transforming a healthcare platform, making preventive care more accessible</h1></div></div>
-        <div className="healthcare-visual wrap"><img src="/assets/healthcare-hero-bento-2x.png" alt="Vidal Health mobile app designs, healthcare services and wellness card" /></div>
+        <div className="healthcare-visual wrap"><img src="/assets/healthcare-hero-bento-2x.webp" alt="Vidal Health mobile app designs, healthcare services and wellness card" /></div>
         <div className="case-summary wrap"><h2>Project description</h2><p>Users needed to access healthcare and insurance services quickly, often under pressure. I redesigned key journeys to make essential tasks easier to find and complete.</p></div>
         {detailed ? <dl className="case-details case-details-expanded healthcare-details healthcare-details-expanded wrap">
           <div><dt>Role</dt><dd><strong>Experience Designer</strong><p>Led the end-to-end design process across research, user flows, information architecture, visual design, and high-fidelity mobile experiences.</p></dd></div>
@@ -864,15 +871,15 @@ function HealthcareCaseStudy({ detailed, onChangeView }: { detailed: boolean; on
         </div>
         <div className="healthcare-solution-examples">
           <figure className="healthcare-solution-example">
-            <img src="/assets/healthcare-solution-card-2x.png" alt="Vidal Health home screen with health card access" loading="lazy" />
+            <img src="/assets/healthcare-solution-card-2x.webp" alt="Vidal Health home screen with health card access" loading="lazy" />
             <figcaption><h3>Health card access</h3><p>Made e-card access more visible and predictable with key member details, validity, and quick action in one place</p></figcaption>
           </figure>
           <figure className="healthcare-solution-example">
-            <img src="/assets/healthcare-solution-cashless-2x.png" alt="Vidal Health cashless request screen" loading="lazy" />
+            <img src="/assets/healthcare-solution-cashless-2x.webp" alt="Vidal Health cashless request screen" loading="lazy" />
             <figcaption><h3>Cashless intimation</h3><p>Created a clearer way to raise and track cashless requests.</p></figcaption>
           </figure>
           <figure className="healthcare-solution-example">
-            <img src="/assets/healthcare-solution-checkups-2x.png" alt="Vidal Health checkup booking screen" loading="lazy" />
+            <img src="/assets/healthcare-solution-checkups-2x.webp" alt="Vidal Health checkup booking screen" loading="lazy" />
             <figcaption><h3>Health checks booking</h3><p>Created a four-step journey to book health checkups: Select package, choose hospital, add patients and confirm booking</p></figcaption>
           </figure>
         </div>
@@ -891,7 +898,7 @@ function FintechCaseStudy({ detailed, onChangeView }: { detailed: boolean; onCha
     <div id="case-study-panel" role="tabpanel" aria-labelledby={detailed ? 'case-tab-detail' : 'case-tab-overview'}>
       <section aria-labelledby="case-title">
         <div className="case-heading"><div className="wrap"><h1 id="case-title">Redesigning a fintech platform<br className="fintech-title-break" /> processing 2.5M documents daily</h1></div></div>
-        <div className="case-visual fintech-visual"><img src="/assets/fintech-hero.png" alt="Ecobillz reconciliation dashboard showing unreconciled value, missing records and mismatched amounts" /></div>
+        <div className="case-visual fintech-visual"><img src="/assets/fintech-hero.webp" alt="Ecobillz reconciliation dashboard showing unreconciled value, missing records and mismatched amounts" /></div>
         <div className="case-summary wrap"><h2>Project description</h2><p>Finance teams needed to understand reconciliation issues without navigating technical terminology and dense data. I redesigned key workflows to make reports, discrepancies and next actions clearer.</p></div>
         {detailed ? <dl className="case-details case-details-expanded fintech-details wrap">
           <div><dt>Role</dt><dd><strong>Experience Designer</strong><p>End-to-end UX ownership across domain discovery, workflow redesign, UI prototyping, and product delivery</p></dd></div>
@@ -1021,15 +1028,15 @@ function FintechCaseStudy({ detailed, onChangeView }: { detailed: boolean; onCha
         </div>
         <div className="solution-examples">
           <figure className="solution-example fintech-reports">
-            <img src="/assets/fintech-reports-overview.png" alt="Ecobillz reports overview with a calendar and report status filters" loading="lazy" />
+            <img src="/assets/fintech-reports-overview.webp" alt="Ecobillz reports overview with a calendar and report status filters" loading="lazy" />
             <figcaption><h3>Reports Overview</h3><p>A clearer calendar-driven view to manage and track all reports, with visible status filters and quick access to key actions</p></figcaption>
           </figure>
           <figure className="solution-example solution-search fintech-report-detail">
-            <img src="/assets/fintech-report-detail.png" alt="Ecobillz report detail showing file statuses and contextual actions" loading="lazy" />
+            <img src="/assets/fintech-report-detail.webp" alt="Ecobillz report detail showing file statuses and contextual actions" loading="lazy" />
             <figcaption><h3>Report Detail</h3><p>Clearer information hierarchy, visual status indicators, and contextual actions to resolve mismatches faster</p></figcaption>
           </figure>
           <figure className="solution-example fintech-dashboard">
-            <img src="/assets/fintech-hero.png" alt="Ecobillz reconciliation dashboard with financial summaries and discrepancies" loading="lazy" />
+            <img src="/assets/fintech-hero.webp" alt="Ecobillz reconciliation dashboard with financial summaries and discrepancies" loading="lazy" />
             <figcaption><h3>Reconciliation Dashboard</h3><p>A unified view to compare data across sources, track reconciliation status, and identify discrepancies at a glance</p></figcaption>
           </figure>
         </div>
@@ -1049,7 +1056,7 @@ function CaseStudy({ detailed, onChangeView }: { detailed: boolean; onChangeView
       <div id="case-study-panel" role="tabpanel" aria-labelledby={detailed ? 'case-tab-detail' : 'case-tab-overview'}>
       <section aria-labelledby="case-title">
         <div className="case-heading"><div className="wrap"><h1 id="case-title">Redesigned a Fortune 500 biopharma website into a unified, accessible digital experience</h1></div></div>
-        <div className="case-visual"><img src="/assets/biopharma-hero.png" alt="Gilead website homepage featuring a scientist" /></div>
+        <div className="case-visual"><img src="/assets/biopharma-hero.webp" alt="Gilead website homepage featuring a scientist" /></div>
         <div className="case-summary wrap"><h2>Project description</h2><p>A complex global website made important scientific and corporate information difficult to find. I helped create clearer navigation and reusable patterns for a more unified experience.</p></div>
         {detailed ? <dl className="case-details case-details-expanded wrap">
           <div><dt>Role</dt><dd><strong>Lead UX Designer</strong><p>End-to-end UX ownership across IA, design system, and page templates.</p></dd></div>
@@ -1211,19 +1218,19 @@ function CaseStudy({ detailed, onChangeView }: { detailed: boolean; onChangeView
         <div className="detail-design-system-board" aria-label="Design system documentation">
           <div className="design-system-colors">
             <div className="design-system-primary-colors">
-              <img src="/assets/design-system-primary-hi.png" alt="Primary colors" loading="lazy" />
-              <img src="/assets/design-system-secondary-hi.png" alt="Secondary colors" loading="lazy" />
+              <img src="/assets/design-system-primary-hi.webp" alt="Primary colors" loading="lazy" />
+              <img src="/assets/design-system-secondary-hi.webp" alt="Secondary colors" loading="lazy" />
             </div>
-            <img src="/assets/design-system-neutral-hi.png" alt="Neutral colors, gradients and data visualization colors" loading="lazy" />
-            <img src="/assets/design-system-supporting-hi.png" alt="Supporting background colors" loading="lazy" />
+            <img src="/assets/design-system-neutral-hi.webp" alt="Neutral colors, gradients and data visualization colors" loading="lazy" />
+            <img src="/assets/design-system-supporting-hi.webp" alt="Supporting background colors" loading="lazy" />
           </div>
           <div className="design-system-examples">
-            <img src="/assets/design-system-typography-hi.png" alt="Typography guidelines" loading="lazy" />
-            <img src="/assets/design-system-iconography-hi.png" alt="Iconography guidelines" loading="lazy" />
+            <img src="/assets/design-system-typography-hi.webp" alt="Typography guidelines" loading="lazy" />
+            <img src="/assets/design-system-iconography-hi.webp" alt="Iconography guidelines" loading="lazy" />
           </div>
           <div className="design-system-examples design-system-controls">
-            <img src="/assets/design-system-buttons-hi.png" alt="Button styles and anatomy" loading="lazy" />
-            <img src="/assets/design-system-dropdowns-hi.png" alt="Dropdown styles and anatomy" loading="lazy" />
+            <img src="/assets/design-system-buttons-hi.webp" alt="Button styles and anatomy" loading="lazy" />
+            <img src="/assets/design-system-dropdowns-hi.webp" alt="Dropdown styles and anatomy" loading="lazy" />
           </div>
         </div>
       </section>
@@ -1279,15 +1286,15 @@ function CaseStudy({ detailed, onChangeView }: { detailed: boolean; onChangeView
         </div>
         <div className="solution-examples">
           <figure className="solution-example solution-navigation">
-            <img src="/assets/solution-navigation.png" alt="Gilead header navigation showing the Responsibility mega menu" loading="lazy" />
+            <img src="/assets/solution-navigation.webp" alt="Gilead header navigation showing the Responsibility mega menu" loading="lazy" />
             <figcaption><h3>Header navigation</h3><p>Structured mega menu with clearer pathways and simplified IA</p></figcaption>
           </figure>
           <figure className="solution-example solution-search">
-            <img src="/assets/solution-search.png" alt="Gilead search results for oncology" loading="lazy" />
+            <img src="/assets/solution-search.webp" alt="Gilead search results for oncology" loading="lazy" />
             <figcaption><h3>Search redesign</h3><p>Predictive search, better filtering, and a revised taxonomy</p></figcaption>
           </figure>
           <figure className="solution-example solution-pipeline">
-            <img src="/assets/solution-pipeline.png" alt="Gilead pipeline interface with therapeutic area filters" loading="lazy" />
+            <img src="/assets/solution-pipeline.webp" alt="Gilead pipeline interface with therapeutic area filters" loading="lazy" />
             <figcaption><h3>Pipeline experience</h3><p>Clearer data presentation with contextual phase explanations</p></figcaption>
           </figure>
         </div>
@@ -1585,11 +1592,11 @@ function App() {
             <article className={`project project-${index + 1}${darkProjects[index] ? ' project-on-dark' : ''}`} key={project.image}>
               {index < 4 ? (
                 <a className="project-link" href={['/work/biopharma', '/work/fintech', '/work/healthcare', '/work/fitness'][index]} onClick={(event) => navigatePage(event, ['/work/biopharma', '/work/fintech', '/work/healthcare', '/work/fitness'][index])}>
-                  <div className="project-image"><img src={`/assets/${project.image}`} alt="" /></div>
+                  <div className="project-image"><img src={`/assets/${project.image}`} srcSet={projectImageSrcSet(project.image)} sizes={projectImageSizes} alt="" /></div>
                   <div className="project-info"><h2>{project.title}</h2><p>{project.description}</p></div>
                 </a>
               ) : <>
-                <div className="project-image project-image-upcoming"><img src={`/assets/${project.image}`} alt="" /><span className="project-upcoming-label">Case study coming soon</span></div>
+                <div className="project-image project-image-upcoming"><img src={`/assets/${project.image}`} srcSet={projectImageSrcSet(project.image)} sizes={projectImageSizes} alt="" /><span className="project-upcoming-label">Case study coming soon</span></div>
                 <div className="project-info"><h2>{project.title}</h2><p>{project.description}</p></div>
               </>}
             </article>
@@ -1604,22 +1611,22 @@ function App() {
                 <p>With a background in Communication Design and User Experience Design, I bring together research, strategy and visual craft to create experiences that work for both people and businesses. My approach is shaped by curiosity, systems thinking and a creative background in photography, cinematography and music - always looking beyond the obvious to design with purpose.</p>
               </div>
             </div>
-            <div className="about-portrait"><img src="/assets/portrait.png" alt="Shreyan smiling outdoors" /></div>
+            <div className="about-portrait"><img src="/assets/portrait.webp" alt="Shreyan smiling outdoors" /></div>
           </div>
           <div className="clients" role="region" aria-label="Clients" tabIndex={0}>
             <div className="client-track">
               {[0, 1].map((copy) => (
               <ul className="client-list" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-              <li className="client client-adobe"><div><img src="/assets/logo-adobe.png" alt="Adobe" /></div></li>
-              <li className="client client-walmart"><div><img src="/assets/logo-walmart.png" alt="Walmart" /></div></li>
-              <li className="client client-astrazeneca"><div><img src="/assets/logo-astrazeneca.png" alt="AstraZeneca" /></div></li>
-              <li className="client client-darden"><div><img src="/assets/logo-darden.png" alt="Darden" /></div></li>
+              <li className="client client-adobe"><div><img src="/assets/logo-adobe.webp" alt="Adobe" /></div></li>
+              <li className="client client-walmart"><div><img src="/assets/logo-walmart.webp" alt="Walmart" /></div></li>
+              <li className="client client-astrazeneca"><div><img src="/assets/logo-astrazeneca.webp" alt="AstraZeneca" /></div></li>
+              <li className="client client-darden"><div><img src="/assets/logo-darden.webp" alt="Darden" /></div></li>
               <li className="client client-gilead"><div><img src="/assets/logo-gilead.svg" alt="Gilead" /></div></li>
-              <li className="client client-vidal"><div><img src="/assets/logo-vidal.png" alt="Vidal Health" /></div></li>
+              <li className="client client-vidal"><div><img src="/assets/logo-vidal.webp" alt="Vidal Health" /></div></li>
               <li className="client client-ajio"><div><img src="/assets/logo-ajio.svg" alt="AJIO" /></div></li>
-              <li className="client client-nfc"><div><img src="/assets/logo-nfc.png" alt="NFC" /></div></li>
-              <li className="client client-isic"><div><img src="/assets/logo-isic.png" alt="ISIC" /></div></li>
-              <li className="client client-miheso"><div><img src="/assets/logo-miheso.png" alt="Miheso" /></div></li>
+              <li className="client client-nfc"><div><img src="/assets/logo-nfc.webp" alt="NFC" /></div></li>
+              <li className="client client-isic"><div><img src="/assets/logo-isic.webp" alt="ISIC" /></div></li>
+              <li className="client client-miheso"><div><img src="/assets/logo-miheso.webp" alt="Miheso" /></div></li>
               </ul>
               ))}
             </div>
@@ -1647,7 +1654,7 @@ function App() {
             <h2>{nextProject.title}</h2>
             <span className="next-project-action">View case study <span aria-hidden="true">→</span></span>
           </div>
-          <div className="next-project-image"><img src={`/assets/${nextProject.image}`} alt="" loading="lazy" /></div>
+          <div className="next-project-image"><img src={`/assets/${nextProject.image}`} srcSet={projectImageSrcSet(nextProject.image)} sizes="(max-width: 600px) calc(100vw - 40px), 411px" alt="" loading="lazy" /></div>
         </a>
       </section>}
       <footer className="footer">
