@@ -332,6 +332,21 @@ function InterventionMedia({ file, label }: { file: string; label: string }) {
   </div>;
 }
 
+function ArchitectureImagePreview() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+
+  return <>
+    <button type="button" ref={openerRef} className="detail-ia-solution-image" aria-label="Open information architecture sitemap preview" onClick={() => dialogRef.current?.showModal()}>
+      <img src="/assets/ia-solution.png" alt="Gilead website information architecture sitemap" loading="lazy" />
+    </button>
+    <dialog ref={dialogRef} className="stakeholder-dialog architecture-dialog" aria-label="Information architecture sitemap preview" onClose={() => openerRef.current?.focus()}>
+      <button className="stakeholder-dialog-close" type="button" aria-label="Close image preview" onClick={() => dialogRef.current?.close()}><span aria-hidden="true">×</span></button>
+      <img src="/assets/ia-solution.png" alt="Gilead website information architecture sitemap" />
+    </dialog>
+  </>;
+}
+
 function StakeholderAlignment() {
   const [activeImage, setActiveImage] = useState<(typeof stakeholderImages)[number] | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -1170,7 +1185,7 @@ function CaseStudy({ detailed, onChangeView }: { detailed: boolean; onChangeView
       <section className="detail-ia-solution" aria-labelledby="detail-ia-solution-title">
         <div className="wrap">
           <h2 id="detail-ia-solution-title">Information Architecture Solution</h2>
-          <div className="detail-ia-solution-image"><img src="/assets/ia-solution.png" alt="Gilead website information architecture sitemap" loading="lazy" /></div>
+          <ArchitectureImagePreview />
           <ol className="detail-ia-solution-list">
             {[
               'Reduce deep nesting and make priority areas such as pipeline, medicines, investors, and newsroom easier to reach',
@@ -1193,7 +1208,24 @@ function CaseStudy({ detailed, onChangeView }: { detailed: boolean; onChangeView
             <p>The system was not just a UI library. It was designed to reduce inconsistency, improve delivery speed, and embed accessibility into reusable patterns.</p>
           </div>
         </div>
-        <img className="detail-design-system-board" src="/assets/design-system-figma.png" alt="Design system documentation showing color palettes, typography, iconography, buttons and dropdowns" loading="lazy" />
+        <div className="detail-design-system-board" aria-label="Design system documentation">
+          <div className="design-system-colors">
+            <div className="design-system-primary-colors">
+              <img src="/assets/design-system-primary-hi.png" alt="Primary colors" loading="lazy" />
+              <img src="/assets/design-system-secondary-hi.png" alt="Secondary colors" loading="lazy" />
+            </div>
+            <img src="/assets/design-system-neutral-hi.png" alt="Neutral colors, gradients and data visualization colors" loading="lazy" />
+            <img src="/assets/design-system-supporting-hi.png" alt="Supporting background colors" loading="lazy" />
+          </div>
+          <div className="design-system-examples">
+            <img src="/assets/design-system-typography-hi.png" alt="Typography guidelines" loading="lazy" />
+            <img src="/assets/design-system-iconography-hi.png" alt="Iconography guidelines" loading="lazy" />
+          </div>
+          <div className="design-system-examples design-system-controls">
+            <img src="/assets/design-system-buttons-hi.png" alt="Button styles and anatomy" loading="lazy" />
+            <img src="/assets/design-system-dropdowns-hi.png" alt="Dropdown styles and anatomy" loading="lazy" />
+          </div>
+        </div>
       </section>
       <section className="detail-interventions wrap" aria-labelledby="detail-interventions-title">
         <div className="detail-interventions-intro"><h2 id="detail-interventions-title">Key UX <br />Interventions</h2><p>Alongside IA and design system work, several high-traffic templates required focused page-level improvements.</p></div>
