@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
 import './styles.css';
 import seo from './seo.json';
+import { analytics, readAnalyticsConsent, rememberAnalyticsConsent, type AnalyticsConsent } from './analytics/client';
+import { useCaseStudyAnalytics, useLinkAnalytics } from './analytics/useCaseStudyAnalytics';
+import { AnalyticsPreferences } from './analytics/AnalyticsPreferences';
 
 const projects = [
   { image: 'gilead.webp', title: 'Making complex science accessible and trustworthy', description: 'Transforming a biopharma platform into a unified and accessible experience.' },
@@ -1341,6 +1344,23 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem('portfolio-theme', theme); } catch { /* Storage can be unavailable in private browsing. */ }
   }, [theme]);
+  // The review branch can show the footer opt-in without loading Google Analytics.
+  const analyticsPreviewOnly = !analytics.available && import.meta.env.VITE_GA_PREVIEW_UI === 'true';
+  const analyticsPreferencesAvailable = analytics.available || analyticsPreviewOnly;
+  const [analyticsConsent, setAnalyticsConsent] = useState<AnalyticsConsent>(() => analyticsPreviewOnly ? null : readAnalyticsConsent());
+  useEffect(() => { analytics.setConsent(analyticsConsent === 'granted'); }, [analyticsConsent]);
+  function chooseAnalytics(choice: Exclude<AnalyticsConsent, null>) {
+    if (!analyticsPreviewOnly) rememberAnalyticsConsent(choice);
+    analytics.setConsent(choice === 'granted');
+    setAnalyticsConsent(choice);
+  }
+  useCaseStudyAnalytics(
+    isCaseStudy ? (isFitness ? 'fitness' : isHealthcare ? 'healthcare' : isFintech ? 'fintech' : 'biopharma') : null,
+    isDetailed ? 'in_detail' : 'overview',
+    analyticsConsent === 'granted',
+    !loading && pageTransition === 'idle',
+  );
+  useLinkAnalytics();
   const [darkProjects, setDarkProjects] = useState<boolean[]>([]);
   const [navigationVisible, setNavigationVisible] = useState(true);
   const navigationInteraction = useRef({ hover: false, focus: false });
@@ -1668,6 +1688,7 @@ function App() {
             </div>
           </div>
           <p className="footer-copyright">© 2026 Shreyan Akash Das. All rights reserved. Designed and coded by me.</p>
+          {analyticsPreferencesAvailable && <AnalyticsPreferences choice={analyticsConsent} onChoose={chooseAnalytics} previewOnly={analyticsPreviewOnly} />}
         </div>
       </footer>
       {!isCaseStudy && !loading && <MysteryBox />}

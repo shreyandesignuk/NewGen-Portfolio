@@ -905,3 +905,12 @@ h1, .intro-measure-heading { letter-spacing: -.02em; max-width: 503px; margin: 0
 .theme-dark .next-project-link:hover .next-project-action { background: #ddd; }
 @media (max-width: 600px) { .navigation { gap: 4px; } }
 @media (max-width: 380px) { .case-page .header { width: calc(100% - 24px); gap: 4px; } .case-page .theme-toggle { width: 40px; padding: 10px; } .case-view-switch { font-size: 11px; } .case-view-switch .case-view-current, .case-view-switch button { padding-inline: 6px; } }
+
+/* In-flow footer opt-in. No fixed panel, overlay, modal or floating control. */
+.footer-analytics-preferences { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 16px; max-width: 620px; color: #b8b8b8; -webkit-user-select: text; user-select: text; }
+.footer-analytics-preferences p { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.6; overflow-wrap: anywhere; }
+.footer-analytics-preferences a, .footer-analytics-choice button { color: #ddd; text-decoration: underline; text-underline-offset: 3px; }
+.footer-analytics-choice { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+.footer-analytics-choice button { border: 0; background: transparent; padding: 10px 0; min-height: 44px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.footer-analytics-choice span { font-size: 12px; line-height: 1.5; }
+.footer-analytics-preferences :is(button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
