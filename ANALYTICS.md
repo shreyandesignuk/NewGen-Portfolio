@@ -1,10 +1,10 @@
 # Portfolio engagement analytics
 
-Vercel's existing Web Analytics is unchanged. Optional Google Analytics 4 (GA4) loads only after visitors explicitly enable analytics using the inline footer button. Analytics is off by default; visitors can disable it using the same button. There is no pop-up or modal. The choice is saved locally. Advertising and Google Signals are disabled. The user-facing privacy information should be reviewed against the website's complete privacy policy (including data handling and retention) before production.
+Vercel's existing Web Analytics is unchanged. Optional Google Analytics 4 (GA4) stays off by default. A compact, non-modal pop-up appears at the bottom of the page on the first visit; Accept and Reject have equal prominence. Either choice is saved locally and can be changed later from the footer. Advertising and Google Signals are disabled. The user-facing privacy information should be reviewed against the website's complete privacy policy (including data handling and retention) before production.
 
 ## Deploy
 - Production has the public `VITE_GA_MEASUREMENT_ID` environment variable in Vercel. Keep it unset in preview unless using a separate test GA4 property; this prevents preview traffic entering production reports.
-- For UI-only review, set `VITE_GA_PREVIEW_UI=true` on the review branch preview and leave the Measurement ID unset. The inline footer control appears without loading GA4, and the choice resets on refresh. A real test stream is required to verify event delivery.
+- For UI-only review, set `VITE_GA_PREVIEW_UI=true` on the review branch preview and leave the Measurement ID unset. The notice and footer controls appear without loading GA4, and the choice resets on refresh. A real test stream is required to verify event delivery.
 - For local testing, copy `.env.example` to `.env.local` and use a separate test Measurement ID. No new packages required.
 - Verify the production tag receives data in GA4 Realtime; DebugView can be used in development. Inspect network requests to confirm no Google analytics requests before consent and none after withdrawal.
 - The CSP allows the documented GA4-without-ads domains; do not relax inline-script, iframe or object policies.
@@ -30,4 +30,4 @@ Visible/focused time is capped per tick to avoid background timers producing inf
 Create event-scoped custom dimensions named Case Study, Case View and Contact Method for `case_study`, `case_view` and `method`. Optionally create custom metrics for `active_seconds` and `scroll_depth`. Mark contact_click and cv_download as key events after receiving them. Do not sum GA4 enhanced-measurement PDF/outbound events with the corresponding custom events. Rates should use consented case-study views as the denominator, and cannot be compared directly with Vercel's totals.
 
 ## Checks
-Run `npm run test:analytics` (Node 22.18+ or Node 24+). Test default-off on a fresh visit, enable/disable, saved choice, withdrawal, theme, viewport widths, history navigation, case tab switches, and foreground/background time with a test stream. A missing measurement ID leaves the GA tag disabled; controls are also hidden unless UI-only review is explicitly enabled.
+Run `npm run test:analytics` (Node 22.18+ or Node 24+). Test default-off, first-visit pop-up, accept/reject, saved choice, footer reopen and withdrawal, theme, viewport widths, history navigation, case tab switches, and foreground/background time with a test stream. A missing measurement ID leaves the GA tag disabled; controls are also hidden unless UI-only review is explicitly enabled.
