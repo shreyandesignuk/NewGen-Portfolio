@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
 import './styles.css';
 import seo from './seo.json';
+import { analytics, readAnalyticsConsent, rememberAnalyticsConsent, type AnalyticsConsent } from './analytics/client';
+import { useCaseStudyAnalytics, useLinkAnalytics } from './analytics/useCaseStudyAnalytics';
+import { AnalyticsPreferences } from './analytics/AnalyticsPreferences';
 
 const projects = [
   { image: 'gilead.webp', title: 'Making complex science accessible and trustworthy', description: 'Transforming a biopharma platform into a unified and accessible experience.' },
@@ -1341,6 +1344,40 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem('portfolio-theme', theme); } catch { /* Storage can be unavailable in private browsing. */ }
   }, [theme]);
+  const [analyticsConsent, setAnalyticsConsent] = useState<AnalyticsConsent>(readAnalyticsConsent);
+  const [analyticsPreferencesOpen, setAnalyticsPreferencesOpen] = useState(() => readAnalyticsConsent() === null);
+  const analyticsPreferencesTrigger = useRef<HTMLButtonElement>(null);
+  const analyticsPreferencesOpenedManually = useRef(false);
+  useEffect(() => { analytics.setConsent(analyticsConsent === 'granted'); }, [analyticsConsent]);
+  useEffect(() => {
+    if (analyticsPreferencesOpen && analyticsPreferencesOpenedManually.current) {
+      document.querySelector<HTMLButtonElement>('.analytics-preferences-actions button')?.focus({ preventScroll: true });
+    }
+  }, [analyticsPreferencesOpen]);
+  function openAnalyticsPreferences() {
+    analyticsPreferencesOpenedManually.current = true;
+    setAnalyticsPreferencesOpen(true);
+  }
+  const closeAnalyticsPreferences = () => {
+    setAnalyticsPreferencesOpen(false);
+    if (analyticsPreferencesOpenedManually.current) {
+      analyticsPreferencesTrigger.current?.focus({ preventScroll: true });
+      analyticsPreferencesOpenedManually.current = false;
+    }
+  };
+  function chooseAnalytics(choice: Exclude<AnalyticsConsent, null>) {
+    rememberAnalyticsConsent(choice);
+    analytics.setConsent(choice === 'granted');
+    setAnalyticsConsent(choice);
+    closeAnalyticsPreferences();
+  }
+  useCaseStudyAnalytics(
+    isCaseStudy ? (isFitness ? 'fitness' : isHealthcare ? 'healthcare' : isFintech ? 'fintech' : 'biopharma') : null,
+    isDetailed ? 'in_detail' : 'overview',
+    analyticsConsent === 'granted',
+    !loading && pageTransition === 'idle' && !analyticsPreferencesOpen,
+  );
+  useLinkAnalytics();
   const [darkProjects, setDarkProjects] = useState<boolean[]>([]);
   const [navigationVisible, setNavigationVisible] = useState(true);
   const navigationInteraction = useRef({ hover: false, focus: false });
@@ -1668,9 +1705,11 @@ function App() {
             </div>
           </div>
           <p className="footer-copyright">© 2026 Shreyan Akash Das. All rights reserved. Designed and coded by me.</p>
+          {analytics.available && <button className="footer-analytics-preferences" type="button" ref={analyticsPreferencesTrigger} onClick={openAnalyticsPreferences}>Privacy &amp; analytics settings</button>}
         </div>
       </footer>
       {!isCaseStudy && !loading && <MysteryBox />}
+      {analytics.available && analyticsPreferencesOpen && !loading && <AnalyticsPreferences choice={analyticsConsent} onChoose={chooseAnalytics} onClose={closeAnalyticsPreferences} isHome={!isCaseStudy} />}
     </div>
     {loading && <LoadingScreen onComplete={finishLoading} />}
     <div className={`page-transition page-transition-${pageTransition}`} aria-hidden="true" />
